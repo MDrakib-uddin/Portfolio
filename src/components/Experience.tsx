@@ -1,4 +1,4 @@
-import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Calendar, MapPin, CheckCircle2, Github } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SectionHeading from './motion/SectionHeading';
 import { staggerContainer, staggerItem, viewportOnce } from './motion/variants';
@@ -13,6 +13,8 @@ interface ExperienceItem {
   mode: string;
   highlights: string[];
   tags: string[];
+  paperUrl?: string;
+  repoUrl?: string;
 }
 
 const experiences: ExperienceItem[] = [
@@ -38,6 +40,8 @@ const experiences: ExperienceItem[] = [
       'Explainable Scoring',
       'Reproducible Research',
     ],
+    paperUrl: 'https://mdrakib-uddin.github.io/flyrank-ml-internship/',
+    repoUrl: 'https://github.com/MDrakib-uddin/flyrank-ml-internship',
   },
 ];
 
@@ -114,15 +118,43 @@ const Experience = () => (
               ))}
             </ul>
 
-            <div className="mt-6 pt-5 border-t border-border/80 flex flex-wrap gap-2">
-              {exp.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-md bg-muted text-[11px] font-mono text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="mt-6 pt-5 border-t border-border/80 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-2">
+                {exp.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-1 rounded-md bg-muted text-[11px] font-mono text-muted-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              {(exp.paperUrl || exp.repoUrl) && (
+                <div className="flex items-center gap-4 text-xs font-mono">
+                  {exp.paperUrl && (
+                    <a
+                      href={exp.paperUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-primary hover:underline font-medium"
+                    >
+                      Deployed Paper
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {exp.repoUrl && (
+                    <a
+                      href={exp.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      Workspace
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </motion.article>
         ))}

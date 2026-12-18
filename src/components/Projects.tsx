@@ -72,16 +72,14 @@ const Projects = () => {
           </Link>
         </div>
 
-        {/* 2-column grid for balanced 4x2 symmetry on All (8) */}
+        {/* Balanced 2-column grid across All (10), Research (6), and Engineering (4) */}
         <motion.div
           key={filter}
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className={`grid grid-cols-1 gap-6 ${
-            filter === 'engineering' ? 'md:grid-cols-3' : 'md:grid-cols-2'
-          }`}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
         >
           {visible.map((project) => (
             <ProjectCard key={project.slug} project={project} />

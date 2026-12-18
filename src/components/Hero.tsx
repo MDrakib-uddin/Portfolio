@@ -10,7 +10,7 @@ import {
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { useTerminal } from './TerminalContext';
-import { projects } from '../data/projects';
+import { projects, researchProjects, engineeringProjects } from '../data/projects';
 
 const researchPillars = [
   'Natural Language Processing (NLP)',
@@ -52,7 +52,7 @@ const Hero = () => {
     {
       label: 'Portfolio Archive',
       value: `${projects.length} Projects`,
-      sub: '5 Research Notes · 3 ML Systems',
+      sub: `${researchProjects.length} Research Notes · ${engineeringProjects.length} ML Systems`,
       href: '#projects',
     },
     {

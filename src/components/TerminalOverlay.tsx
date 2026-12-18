@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { X, Terminal as TerminalIcon } from 'lucide-react';
 import { useTerminal } from './TerminalContext';
 import { publications, statusLabel } from '../data/publications';
+import { researchProjects, engineeringProjects } from '../data/projects';
 
 interface CommandOutput {
   id: string;
@@ -112,7 +113,10 @@ const TerminalOverlay: React.FC = () => {
         break;
       case 'projects':
         output =
-          'Research: Vision Transformer pet classification, Token classification (CoNLL-2003), Audio classification, Anomaly detection in time series, Speech emotion recognition.\nEngineering: House-price prediction app, End-to-end MLOps pipeline, AI-powered face mask detector.';
+          `Research (${researchProjects.length}):\n` +
+          researchProjects.map((p) => `• ${p.title}`).join('\n') +
+          `\n\nEngineering (${engineeringProjects.length}):\n` +
+          engineeringProjects.map((p) => `• ${p.title}`).join('\n');
         break;
       case 'skills':
         output =
@@ -154,7 +158,10 @@ const TerminalOverlay: React.FC = () => {
         break;
       case 'cat projects.md':
         output =
-          '# Projects\n- Fine-tuned ViT Image Classification (Research)\n- Fine-tuned Token Classification LLM (Research)\n- Fine-tuned Audio Classification (Research)\n- Anomaly Detection in Time Series (Research)\n- Speech Emotion Recognition (Research)\n- House Price Prediction (Engineering)\n- End-to-End MLOps Car Price Prediction (Engineering)\n- AI-powered Face Mask Detector (Engineering)';
+          '# Research track\n' +
+          researchProjects.map((p) => `- ${p.title}`).join('\n') +
+          '\n\n# Engineering track\n' +
+          engineeringProjects.map((p) => `- ${p.title}`).join('\n');
         break;
       case 'cat skills.json':
         output =

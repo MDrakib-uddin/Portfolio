@@ -36,10 +36,179 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'vit-pets',
-    title: 'Fine-tuned Image Classification Model For Pets',
+    slug: 'pact-hdmr-kd',
+    title: 'PACT: Polynomial ANOVA Certified Transfer (XAI)',
     description:
-      'Fine-tuned a Vision Transformer on the Oxford-IIIT Pets dataset and packaged the run as a model card plus a demo space.',
+      'Distills frozen black-box teachers (MLP/GBM) into analytically decomposable PCE–HDMR students with closed-form Sobol’ sensitivity indices and certified importance bounds.',
+    image: '/projects/pact-hdmr-kd.jpg',
+    tags: ['Explainable AI', 'Knowledge Distillation', 'PCE-HDMR', 'Python'],
+    track: 'research',
+    github: 'https://github.com/MDrakib-uddin/pact-hdmr-kd',
+    demo: 'https://github.com/MDrakib-uddin/pact-hdmr-kd/blob/main/notebooks/PACT_single_file.ipynb',
+    demoLabel: 'Colab notebook',
+    writeup: {
+      question:
+        'Can a black-box neural or tree teacher be distilled into an ANOVA-decomposable student whose global Sobol’ explanations carry a quantitative fidelity certificate?',
+      status: 'artifacts-published',
+      setup: [
+        'Datasets: bank-marketing, credit-default, gas-drift, and musk v2 (OpenML benchmarks with quantile transforms).',
+        'Teachers: Frozen 50-epoch MLP and GBM models evaluated against GAS-PCE, Soft Decision Tree, and GA2M students.',
+        'Comparison: Monte-Carlo (Jansen) reference Sobol’ indices alongside KernelSHAP and permutation importance.',
+      ],
+      method: [
+        'Constructed an orthonormal Legendre polynomial chaos expansion (PCE) over a screened hyperbolic index set.',
+        'Trained GAS-PCE via ANOVA-group-lasso FISTA against a ρ-mixture (ρ = 0.5) of real and marginal-product queries.',
+        'Extracted closed-form Sobol’ sensitivity indices from student coefficients and verified Theorem 1 bounds numerically.',
+      ],
+      results: [
+        { label: 'bank-marketing — Top-1 agreement (GAS-PCE)', value: '0.980 ± 0.002' },
+        { label: 'bank-marketing — Certified bound η_μ / holds', value: '0.079 ± 0.013 (1.00)' },
+        { label: 'credit-default — Top-1 agreement (GAS-PCE)', value: '0.972 ± 0.007' },
+        { label: 'musk v2 — Certified bound η_μ / holds', value: '0.117 ± 0.013 (1.00)' },
+        { label: 'gas-drift — Top-1 agreement (GAS-PCE)', value: '0.797 ± 0.014' },
+      ],
+      resultsNote:
+        'Measurements are from the MLP-teacher operating point (ρ = 0.5) reported in results/tab_fidelity.tex and results/tab_certificate.tex.',
+      failureAnalysis:
+        'Distilling solely on correlated real observations leaves the product-measure fidelity η_μ uncertified. Mixing marginal-product queries closes this gap, though high-dimensional datasets like gas-drift increase the certified error floor.',
+      limitations: [
+        'Hyperbolic basis screening trades off higher-order interaction capacity as feature dimensionality grows.',
+        'Reference teacher Sobol’ indices rely on Monte-Carlo estimation, introducing a measurable sampling floor.',
+      ],
+      nextSteps: [
+        'Extend certified ANOVA distillation to vision and multimodal representation bottlenecks.',
+        'Benchmark tighter adaptive basis pruning on high-dimensional tabular and embedding spaces.',
+      ],
+    },
+  },
+  {
+    slug: 'qwen-vlm-alignment',
+    title: 'Vision-Language Model Alignment & LoRA Fine-Tuning',
+    description:
+      'Fine-tuned Qwen2.5-VL-3B-Instruct with TRL MPO/RLAIF-V preference optimization and Qwen2-VL with LoRA for multilingual multimodal evaluation on PangeaBench.',
+    image: '/projects/qwen-vlm-alignment.jpg',
+    tags: ['VLMs', 'Qwen2.5-VL', 'RLAIF-V', 'LoRA'],
+    track: 'research',
+    github: 'https://huggingface.co/rakib730/Qwen2.5-VL-3B-Instruct-trl-mpo-rlaif-v',
+    demo: 'https://huggingface.co/rakib730/pangeabench-qwen2vl-lora',
+    demoLabel: 'PangeaBench LoRA',
+    writeup: {
+      question:
+        'How effectively can compact 3B-scale Vision-Language Models be aligned and adapted with preference optimization and LoRA under constrained compute?',
+      status: 'artifacts-published',
+      setup: [
+        'Base models: Qwen2.5-VL-3B-Instruct and Qwen2-VL.',
+        'Adaptation methods: Mixed Preference Optimization (MPO) via TRL on RLAIF-V preferences, and LoRA adapters targeting PangeaBench.',
+        'Artifacts: Public model weights and adapter checkpoints hosted on Hugging Face.',
+      ],
+      method: [
+        'Applied TRL preference-optimization training (MPO / RLAIF-V) to improve multimodal response grounding on Qwen2.5-VL-3B-Instruct.',
+        'Trained parameter-efficient LoRA adapters on Qwen2-VL for cross-lingual multimodal evaluation on PangeaBench.',
+        'Published both checkpoints on Hugging Face for reproducible downstream evaluation.',
+      ],
+      results: [
+        { label: 'Qwen2.5-VL-3B MPO checkpoint', value: 'Published on HF' },
+        { label: 'PangeaBench Qwen2-VL LoRA adapter', value: 'Published on HF' },
+        { label: 'Comparative hallucination / VQA delta', value: null },
+      ],
+      resultsNote:
+        'Model checkpoints are live on Hugging Face; controlled multi-benchmark ablation tables are pending standardized evaluation logging.',
+      failureAnalysis:
+        'Small 3B VLMs remain sensitive to OCR density, spatial count queries, and low-resource language prompts unless visual-text alignment is explicitly regularized.',
+      limitations: [
+        'Standardized head-to-head evaluation scores against base checkpoints are not yet tabulated.',
+        'LoRA rank and preference-beta sensitivity sweeps were limited by single-GPU budgets.',
+      ],
+      nextSteps: [
+        'Run full PangeaBench and spatial-reasoning eval suites comparing base vs. MPO vs. LoRA checkpoints.',
+        'Publish evaluation scripts alongside failure case visualizations.',
+      ],
+    },
+  },
+  {
+    slug: 'flyrank-search-intelligence',
+    title: 'Applied Search Intelligence & Content Opportunity Scoring',
+    description:
+      'End-to-end leakage-aware ML pipeline on anonymized search-performance data (~30k pages & ~79M warehouse rows), published as a deployed research paper.',
+    image: '/projects/flyrank-search-intelligence.jpg',
+    tags: ['Applied ML', 'Leakage Audit', 'DuckDB', 'Research Paper'],
+    track: 'research',
+    github: 'https://github.com/MDrakib-uddin/flyrank-ml-internship',
+    demo: 'https://mdrakib-uddin.github.io/flyrank-ml-internship/',
+    demoLabel: 'Read paper',
+    writeup: {
+      question:
+        'How can content refresh opportunities be ranked reliably from search-performance logs without target leakage or false causal claims?',
+      status: 'artifacts-published',
+      setup: [
+        'Data: Anonymized FlyRank search-performance slice (~30k pages) and DuckDB warehouse release (~79M rows across 44 columns).',
+        'Pipeline: Modular Python scripts (prepare → baseline → train → evaluate → report) and reproducible Colab notebooks.',
+      ],
+      method: [
+        'Built leakage-aware features from search visibility, clicks, traffic, engagement, content freshness, and trend slopes.',
+        'Performed strict temporal/data validation, leakage audits, error analysis, and feature interpretation.',
+        'Generated ranked content-review queues framed with explicit non-causal claims and deployed the paper via GitHub Pages.',
+      ],
+      results: [
+        { label: 'Deployed research paper', value: 'Live (GitHub Pages)' },
+        { label: 'End-to-end reproducible scripts', value: 'Published (01–05 + notebooks)' },
+        { label: 'Leakage audit & data contract', value: 'Documented' },
+      ],
+      failureAnalysis:
+        'Naive lag or post-period engagement signals leak future ranking shifts into training features. Enforcing strict cutoff contracts removes inflated offline gains.',
+      limitations: [
+        'Observational search telemetry supports prioritization rather than causal uplift guarantees.',
+        'Full 79M-row DuckDB warehouse requires gated dataset access.',
+      ],
+      nextSteps: [
+        'Evaluate offline rank stability across seasonal search shifts.',
+      ],
+    },
+  },
+  {
+    slug: 'bangla-qa-mt5',
+    title: 'Bangla Question-Answering Language Model (mT5)',
+    description:
+      'Fine-tuned google/mt5-small on a Bengali QA dataset with modular preprocessing, training, inference, and Hugging Face Hub publishing scripts.',
+    image: '/projects/bangla-qa-mt5.jpg',
+    tags: ['NLP', 'Bangla QA', 'mT5-small', 'PyTorch'],
+    track: 'research',
+    github: 'https://github.com/MDrakib-uddin/Bangla-Question-answer-Language-Model',
+    demo: null,
+    writeup: {
+      question:
+        'How well does a lightweight multilingual encoder-decoder (mt5-small) adapt to extractive and generative Bengali question answering?',
+      status: 'artifacts-published',
+      setup: [
+        'Model: google/mt5-small sequence-to-sequence architecture.',
+        'Pipeline: Modular Python codebase (config.py, data.py, train.py, predict.py, upload_to_hub.py) plus notebook workflow.',
+      ],
+      method: [
+        'Tokenized and formatted Bengali context–question–answer pairs into seq2seq input/target sequences.',
+        'Fine-tuned mt5-small with modular config management and reproducible inference scripts.',
+      ],
+      results: [
+        { label: 'Exact Match (EM) on test split', value: null },
+        { label: 'Token F1 on Bengali QA', value: null },
+      ],
+      resultsNote:
+        'Training and inference scripts are published; formal EM/F1 benchmark tables against larger mT5/BanglaT5 baselines are pending.',
+      failureAnalysis:
+        'Lightweight multilingual seq2seq models often underperform on morphologically rich Bengali inflections and long-context multi-hop spans without domain pretraining.',
+      limitations: [
+        'Single model scale (mt5-small) without BanglaT5 comparison.',
+        'Quantitative EM/F1 metrics not yet logged in the repository.',
+      ],
+      nextSteps: [
+        'Benchmark against BanglaT5 and report EM/F1 across question types.',
+      ],
+    },
+  },
+  {
+    slug: 'vit-pets',
+    title: 'Fine-tuned Vision Transformer for Pet Classification',
+    description:
+      'Fine-tuned a Vision Transformer (ViT-base) on the 37-breed Oxford-IIIT Pets dataset and published the model card plus an interactive Gradio Space.',
     image: 'https://media.istockphoto.com/id/480412341/photo/portrait-pomeranian-dog.jpg?s=612x612&w=0&k=20&c=E0rSqNXQF_z6k44g0GiPtXrA9ZzdgBdh-jnYR3PokvI=',
     tags: ['Computer Vision', 'Vision Transformers', 'TensorFlow', 'Gradio'],
     track: 'research',
@@ -48,262 +217,119 @@ export const projects: Project[] = [
     demoLabel: 'Open demo',
     writeup: {
       question:
-        'How far can a pretrained Vision Transformer be pushed on a small, fine-grained image dataset before training from scratch becomes the better option?',
+        'How far can a pretrained Vision Transformer be pushed on a small, fine-grained image dataset before frozen-probe baselines suffice?',
       status: 'artifacts-published',
       setup: [
         'Data: Oxford-IIIT Pets — 37 cat and dog breeds with the standard train/validation split.',
         'Model: ViT-base checkpoint initialised from pretrained weights.',
-        'Environment: TensorFlow/Keras training loop, run as a notebook experiment.',
+        'Environment: TensorFlow/Keras training loop, published to Hugging Face and wrapped in Gradio.',
       ],
       method: [
         'Replaced the classification head for 37 classes and fine-tuned the encoder end to end.',
-        'Kept the pretrained head as a reference point so any gain could be attributed to fine-tuning rather than to the checkpoint.',
-        'Published the checkpoint as a model card and wrapped it in a Gradio space so the behaviour could be queried directly.',
+        'Published the checkpoint as a model card and deployed a live Gradio space for interactive inspection.',
       ],
       results: [
         { label: 'Top-1 accuracy, fine-tuned', value: null },
         { label: 'Top-1 accuracy, frozen encoder', value: null },
         { label: 'Macro F1 across 37 breeds', value: null },
-        { label: 'Seed variance over 3 runs', value: null },
       ],
       resultsNote:
-        'The run log was not kept in a comparable form, so the table stays empty rather than estimated. These are the measurements this experiment needs before any claim is made about it.',
+        'The checkpoint and Gradio demo are published; comparable multi-seed tables were not logged in the original notebook.',
       failureAnalysis:
-        'Fine-grained breeds with similar head shapes are the expected failure mode. Without a frozen-encoder baseline, a high accuracy number would say more about the pretrained checkpoint than about the fine-tuning.',
+        'Fine-grained breeds with similar head shapes are the expected failure mode without per-breed error breakdowns.',
       limitations: [
         'Single split, single seed — no variance estimate.',
-        'No comparison against a CNN of similar parameter count.',
-        'No per-breed error breakdown, so gains may be concentrated in the easy classes.',
+        'No comparison against a frozen-encoder linear probe.',
       ],
       nextSteps: [
-        'Log three seeds and report mean with spread.',
-        'Add a frozen-encoder linear probe as the honest baseline.',
-        'Break error down per breed to see whether the gain is uniform.',
-      ],
-    },
-  },
-  {
-    slug: 'token-classification',
-    title: 'Fine-tuned Token Classification LLM Model',
-    description:
-      'Fine-tuned a BERT-style encoder for token classification on CoNLL-2003 and documented the training run in a reproducible notebook.',
-    image: 'https://images.pexels.com/photos/6153354/pexels-photo-6153354.jpeg',
-    tags: ['NLP', 'Transformers', 'PyTorch', 'CoNLL-2003'],
-    track: 'research',
-    github:
-      'https://github.com/MDrakib-uddin/Hugging-face-fintuned/blob/main/Finetuned_Token_classification_(PyTorch).ipynb',
-    demo: 'https://colab.research.google.com/drive/1Fhl3q9igahWLWsrqPeuWZwziGlIzuWWm#scrollTo=GPxJg1znDGVr',
-    demoLabel: 'Open notebook',
-    writeup: {
-      question:
-        'Where does a fine-tuned encoder lose accuracy on token-level tasks once the text stops looking like the benchmark it was trained on?',
-      status: 'metrics-pending',
-      setup: [
-        'Data: CoNLL-2003, the standard English named-entity recognition benchmark.',
-        'Model: BERT-style encoder with a token-classification head.',
-        'Environment: PyTorch and Hugging Face training loop in a public notebook.',
-      ],
-      method: [
-        'Fine-tuned the encoder with subword-aligned labels and standard NER evaluation.',
-        'Recorded the run end to end in a notebook so the training loop and preprocessing are inspectable.',
-        'Separated token-level accuracy from entity-level F1, since the two tell different stories.',
-      ],
-      results: [
-        { label: 'Entity-level F1', value: null },
-        { label: 'Token-level accuracy', value: null },
-        { label: 'F1 on entity types rare in training', value: null },
-        { label: 'Delta against the untuned encoder', value: null },
-      ],
-      resultsNote:
-        'The notebook is the artifact. The comparison rows are left empty because the run did not record them — reporting a single benchmark F1 without its baseline would be misleading.',
-      failureAnalysis:
-        'Boundary errors at subword edges and confusion between adjacent entity types are the usual failure modes. The current run does not separate them, so it cannot say which one dominates.',
-      limitations: [
-        'One language and one genre: clean newswire English.',
-        'No evaluation on noisy, code-mixed, or social-media text.',
-        'No error taxonomy, so the F1 number is not diagnostic.',
-      ],
-      nextSteps: [
-        'Build a small noisy and code-mixed evaluation set and report the accuracy drop.',
-        'Add an error taxonomy separating boundary errors from type confusion.',
-        'Compare against a smaller distilled encoder to see what accuracy costs.',
+        'Log three seeds and add Grad-CAM / attention rollout XAI visualizations.',
       ],
     },
   },
   {
     slug: 'audio-classification',
-    title: 'Fine-tuned Audio Classification Model',
+    title: 'Fine-tuned Audio Classification Model (GTZAN)',
     description:
-      'Adapted a pretrained audio encoder to a custom sound-event dataset, comparing transfer learning against a from-scratch baseline.',
+      'Adapted a pretrained audio encoder on GTZAN sound-event clips using PyTorch and Librosa, deployed as an interactive Gradio Space.',
     image: 'https://images.ctfassets.net/3viuren4us1n/7MmmorOl3fJ8QhDi6jxrpW/14d2844c5d9094377ecbf0290cfb3732/audio_classification.jpg',
     tags: ['PyTorch', 'Librosa', 'Transformers', 'Audio'],
     track: 'research',
-    github:
-      'https://github.com/MDrakib-uddin/Hugging-face-fintuned/blob/main/Fine_tuning_audio_model.ipynb',
+    github: 'https://github.com/MDrakib-uddin/Hugging-face-fintuned/blob/main/Fine_tuning_audio_model.ipynb',
     demo: 'https://huggingface.co/spaces/rakib730/PartyMusicAgent',
     demoLabel: 'Open demo',
     writeup: {
       question:
-        'How much does a pretrained audio encoder actually buy on a small, custom sound-event dataset compared with training from scratch?',
+        'How much does a pretrained audio encoder improve accuracy on small sound-event datasets compared with training from scratch?',
       status: 'artifacts-published',
       setup: [
-        'Data: a custom set of short sound-event clips with hand-assigned labels.',
-        'Model: pretrained audio encoder plus a small classification head.',
-        'Environment: PyTorch with Librosa for feature extraction; demo served as a Gradio space.',
+        'Data: GTZAN audio clips and custom sound-event samples.',
+        'Model: Pretrained audio transformer fine-tuned in PyTorch with Hugging Face (rakib730/finetuned-gtzan).',
       ],
       method: [
-        'Fine-tuned the pretrained encoder on the custom clips.',
-        'Kept a from-scratch training path as the comparison condition.',
-        'Exposed the trained model through a space so a listener can check predictions by ear.',
+        'Extracted audio features and fine-tuned the pretrained encoder on labelled clips.',
+        'Deployed the resulting checkpoint to a Gradio Space for live audio inference.',
       ],
       results: [
-        { label: 'Accuracy, fine-tuned encoder', value: null },
-        { label: 'Accuracy, trained from scratch', value: null },
-        { label: 'Macro F1', value: null },
-        { label: 'Per-class recall', value: null },
+        { label: 'Hugging Face model card', value: 'rakib730/finetuned-gtzan' },
+        { label: 'Macro F1 vs. from-scratch control', value: null },
       ],
       resultsNote:
-        'Transfer is only interesting relative to a from-scratch control. That comparison was run but not logged as a table, so the cells stay empty instead of being reconstructed from memory.',
+        'Notebook, checkpoint, and Space are live; controlled augmentation ablation rows remain unlogged.',
       failureAnalysis:
-        'The likely failure is a mismatch between the audio the encoder was pretrained on and the recording conditions of the custom clips. Class imbalance compounds it, which is why per-class recall matters more than aggregate accuracy here.',
+        'Domain shift between pretraining audio and custom clip recording conditions degrades per-class recall on minority classes.',
       limitations: [
-        'Small dataset, single split.',
-        'No augmentation ablation (time shift, gain, noise).',
-        'Recording conditions are not documented per clip.',
+        'No systematic spectrogram augmentation ablation logged.',
       ],
       nextSteps: [
-        'Report both baselines under identical splits.',
-        'Sweep mel-spectrogram augmentation and report the effect on rare classes.',
-        'Document recording conditions so the domain gap can be measured.',
+        'Report per-class recall and augmentation sensitivity under identical splits.',
       ],
     },
   },
   {
-    slug: 'anomaly-detection',
-    title: 'Anomaly Detection in Time Series Data',
+    slug: 'yolo11-beach-waste',
+    title: "Cox's Bazar Beach Plastic Waste Detection (YOLO11)",
     description:
-      'LSTM and statistical detectors for IoT sensor streams, with the evaluation focused on how unlabelled anomalies are scored.',
-    image: 'https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg',
-    tags: ['Time Series', 'LSTM', 'Anomaly Detection', 'IoT'],
-    track: 'research',
-    github: null,
-    demo: null,
-    writeup: {
-      question:
-        'How do you evaluate an anomaly detector when the labels themselves are unreliable?',
-      status: 'metrics-pending',
-      setup: [
-        'Data: multivariate IoT sensor streams with sparse, inconsistently labelled anomalies.',
-        'Models: an LSTM-based reconstruction detector alongside statistical baselines.',
-        'Environment: Python notebook; no public repository yet.',
-      ],
-      method: [
-        'Scored windows by reconstruction error and compared the ranking against statistical baselines.',
-        'Treated threshold selection as a decision problem rather than a fixed constant.',
-        'Focused the comparison on ranking quality instead of a single thresholded score.',
-      ],
-      results: [
-        { label: 'Precision and recall at the chosen threshold', value: null },
-        { label: 'AUC-PR against baselines', value: null },
-        { label: 'Detection delay after onset', value: null },
-        { label: 'Threshold sensitivity sweep', value: null },
-      ],
-      resultsNote:
-        'No artifacts are published for this project yet, and the evaluation was not written up. The rows are listed so the gap is explicit rather than papered over.',
-      failureAnalysis:
-        'Reconstruction-based detectors tend to absorb slowly developing anomalies as normal behaviour. Threshold choice can swing precision and recall more than the model choice does, which makes single-point reporting unreliable.',
-      limitations: [
-        'No public repository or dataset card.',
-        'Evaluation protocol not written down, so results are not comparable.',
-        'No label-noise analysis despite unreliable annotations.',
-      ],
-      nextSteps: [
-        'Publish the split and scoring protocol before quoting any number.',
-        'Report precision–recall curves rather than one threshold.',
-        'Quantify how label noise moves the ranking.',
-      ],
-    },
-  },
-  {
-    slug: 'speech-emotion',
-    title: 'Speech Emotion Recognition',
-    description:
-      'Classifies emotion from speech audio with deep learning, including live microphone input and a visualisation of the prediction.',
-    image: 'https://cdn.pixabay.com/photo/2023/01/06/15/42/sound-7701546_1280.jpg',
-    tags: ['Audio', 'Deep Learning', 'Librosa', 'Keras'],
-    track: 'research',
-    github: null,
-    demo: null,
-    writeup: {
-      question:
-        'Can a small speech-emotion classifier stay stable when the speaker and the recording conditions change?',
-      status: 'metrics-pending',
-      setup: [
-        'Data: emotional speech clips with speaker identity available.',
-        'Model: Keras classifier over Librosa audio features.',
-        'Environment: live microphone inference with a visualisation of the predicted class.',
-      ],
-      method: [
-        'Extracted frame-level audio features and trained a small classifier on clip labels.',
-        'Added live microphone inference so predictions can be inspected interactively.',
-        'Kept the model small enough to run locally rather than on a hosted endpoint.',
-      ],
-      results: [
-        { label: 'Unweighted accuracy', value: null },
-        { label: 'Accuracy, speaker-independent split', value: null },
-        { label: 'Confusion matrix across emotion classes', value: null },
-        { label: 'Gap between random and speaker-independent splits', value: null },
-      ],
-      resultsNote:
-        'Nothing is published for this run yet. The critical row is the gap between a random split and a speaker-independent one — without it, any accuracy figure overstates how the model would behave on a new speaker.',
-      failureAnalysis:
-        'Random splits leak speaker identity: the model can memorise a voice instead of an emotion. That inflates accuracy and is the first thing an evaluator should check.',
-      limitations: [
-        'Likely trained and evaluated on a random split.',
-        'Small number of speakers and clips.',
-        'No cross-corpus test, so generalisation is unmeasured.',
-      ],
-      nextSteps: [
-        'Re-split by speaker and report the accuracy drop.',
-        'Add a confusion matrix to see which emotions collapse into each other.',
-        'Test on a second corpus to measure domain transfer.',
-      ],
-    },
-  },
-  {
-    slug: 'house-price',
-    title: 'House Price Prediction Using ML',
-    description:
-      'A Random Forest and XGBoost model on location, area, and room features, shipped behind a web interface on Railway.',
-    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKpvCqGI4-FgKWCPAxdF_RW3t7fvfoJksAww&s',
-    tags: ['Machine Learning', 'XGBoost', 'Railway', 'FastAPI'],
+      'Trained a 14-class YOLO11 object detector on COCO-annotated Cox’s Bazar coastal plastic-waste imagery with automated dataset conversion and CLI inference.',
+    image: '/projects/yolo11-beach-waste.jpg',
+    tags: ['YOLO11', 'Computer Vision', 'Object Detection', 'Python'],
     track: 'engineering',
-    github: 'https://github.com/MDrakib-uddin/House-Price-Prediction/tree/master',
-    demo: 'https://price-house.netlify.app/',
-    demoLabel: 'Live app',
+    github: 'https://github.com/MDrakib-uddin/Cox_s-Bazar-Sea-Beach-Waste-Detection-using-YOLO11',
+    demo: 'https://github.com/MDrakib-uddin/Cox_s-Bazar-Sea-Beach-Waste-Detection-using-YOLO11/blob/main/train_yolo.py',
+    demoLabel: 'Training pipeline',
+  },
+  {
+    slug: 'langgraph-travel-planner',
+    title: 'Multi-Agent AI Travel Planner (LangGraph & MCP)',
+    description:
+      'Multi-agent travel planning platform ("চলো বহুদূর") built with FastAPI, LangGraph, MCP tools, PostgreSQL checkpointing, and Groq LLM for real-time flights, hotels, and weather.',
+    image: '/projects/langgraph-travel-planner.jpg',
+    tags: ['LangGraph', 'FastAPI', 'MCP Tools', 'PostgreSQL'],
+    track: 'engineering',
+    github: 'https://github.com/MDrakib-uddin/A-Multi-Agent-Travel-Planner-with-LangGraph',
+    demo: null,
+  },
+  {
+    slug: 'langchain-research-agents',
+    title: 'Multi-Agent Research System (LangChain & Tavily)',
+    description:
+      'Coordinated four-agent pipeline (Search, Reader, Writer, and Critic agents) built with LangChain, Groq LLM, and Tavily Search API to synthesize structured research reports.',
+    image: '/projects/langchain-research-agents.jpg',
+    tags: ['LangChain', 'Multi-Agent', 'Groq LLM', 'Tavily API'],
+    track: 'engineering',
+    github: 'https://github.com/MDrakib-uddin/Multi-Agent-Research-System-using-Langchain',
+    demo: null,
   },
   {
     slug: 'mlops-car-price',
-    title: 'End to End MLOps for Car Price Prediction',
+    title: 'End-to-End MLOps Pipeline (MLflow, Docker & CI/CD)',
     description:
-      'A full pipeline for car price prediction: preprocessing, training, packaging, deployment, and monitoring with MLflow and Docker.',
-    image: 'https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg',
+      'Production ML pipeline covering preprocessing, training, experiment tracking with MLflow, Docker containerization, and automated CI/CD deployment.',
+    image: '/projects/mlops-car-price.jpg',
     tags: ['MLOps', 'Docker', 'MLflow', 'CI/CD', 'AWS'],
     track: 'engineering',
     github: 'https://github.com/MDrakib-uddin/MLOPS-project1',
-    demo: 'https://github.com/MDrakib-uddin/MLOPS-project1',
-    demoLabel: 'Read the pipeline',
-  },
-  {
-    slug: 'face-mask',
-    title: 'AI-powered Face Mask Detector',
-    description:
-      'A real-time detection service: OpenCV handles the video stream while a CNN classifies mask usage frame by frame.',
-    image: 'https://images.pexels.com/photos/3957987/pexels-photo-3957987.jpeg',
-    tags: ['Computer Vision', 'OpenCV', 'TensorFlow', 'Streaming'],
-    track: 'engineering',
-    github: null,
-    demo: null,
+    demo: 'https://github.com/MDrakib-uddin/MLOPS-Capstone',
+    demoLabel: 'MLOps Capstone',
   },
 ];
 

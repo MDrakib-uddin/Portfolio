@@ -39,13 +39,24 @@ const Contact = () => {
     trackContactSubmission();
     trackButtonClick('submit_contact');
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
+    const serviceId = (import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined)?.trim();
+    const templateId = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined)?.trim();
+    const publicKey = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined)?.trim();
+
+    const submittedAt = new Date().toLocaleString('en-US', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
 
     const templateParams = {
       from_name: formData.name,
       from_email: formData.email,
+      name: formData.name,
+      email: formData.email,
+      reply_to: formData.email,
+      to_email: 'rakibuddinraki2003@gmail.com',
+      title: `New inquiry from ${formData.name}`,
+      time: submittedAt,
       message: formData.message,
     } as Record<string, unknown>;
 
@@ -66,8 +77,15 @@ const Contact = () => {
       setFormData({ name: '', email: '', message: '' });
     } catch (error) {
       console.error('Email send failed:', error);
-      setStatus({ type: 'error', message: 'Failed to send message. Please try again.' });
-      setTimeout(() => setStatus({ type: null, message: '' }), 5000);
+      const errObj = error as { status?: number; text?: string; message?: string };
+      const detail = errObj?.text || errObj?.message || (errObj?.status ? `HTTP ${errObj.status}` : '');
+      setStatus({
+        type: 'error',
+        message: detail
+          ? `Failed to send: ${detail}`
+          : 'Failed to send message. Please try again.',
+      });
+      setTimeout(() => setStatus({ type: null, message: '' }), 8000);
     } finally {
       setIsSubmitting(false);
     }
