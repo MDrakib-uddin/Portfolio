@@ -1,10 +1,16 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, FileText, Github } from 'lucide-react';
+import { ArrowUpRight, Eye, FileText, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../data/projects';
 import { staggerItem } from './motion/variants';
 
-const ProjectCard = ({ project }: { project: Project }) => {
+interface ProjectCardProps {
+  project: Project;
+  onQuickView?: (project: Project) => void;
+  onTagClick?: (tag: string) => void;
+}
+
+const ProjectCard = ({ project, onQuickView, onTagClick }: ProjectCardProps) => {
   const hasArtifacts = Boolean(project.demo || project.github);
   const isResearch = project.track === 'research';
 
@@ -34,19 +40,43 @@ const ProjectCard = ({ project }: { project: Project }) => {
         >
           {project.track}
         </span>
+
+        {onQuickView && (
+          <button
+            type="button"
+            onClick={() => onQuickView(project)}
+            className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-background/85 hover:bg-primary hover:text-primary-foreground backdrop-blur-md border border-border hover:border-primary text-[10px] font-mono font-medium text-foreground transition-colors"
+            aria-label={`Quick preview ${project.title}`}
+          >
+            <Eye className="w-3 h-3" />
+            Quick view
+          </button>
+        )}
       </div>
 
       {/* Body */}
       <div className="p-5 sm:p-6 flex flex-col flex-grow">
         <div className="flex flex-wrap gap-1.5 mb-3">
-          {project.tags.slice(0, 3).map((tag) => (
-            <span
-              key={tag}
-              className="px-2 py-0.5 rounded bg-muted text-[11px] font-mono text-muted-foreground"
-            >
-              {tag}
-            </span>
-          ))}
+          {project.tags.slice(0, 3).map((tag) =>
+            onTagClick ? (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => onTagClick(tag)}
+                className="px-2 py-0.5 rounded bg-muted hover:bg-primary/10 hover:text-primary text-[11px] font-mono text-muted-foreground transition-colors"
+                title={`Filter by ${tag}`}
+              >
+                {tag}
+              </button>
+            ) : (
+              <span
+                key={tag}
+                className="px-2 py-0.5 rounded bg-muted text-[11px] font-mono text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ),
+          )}
         </div>
 
         <h3 className="font-display text-base font-semibold text-foreground mb-2 leading-snug group-hover:text-primary transition-colors">

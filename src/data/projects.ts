@@ -251,7 +251,7 @@ export const projects: Project[] = [
     title: 'Fine-tuned Audio Classification Model (GTZAN)',
     description:
       'Adapted a pretrained audio encoder on GTZAN sound-event clips using PyTorch and Librosa, deployed as an interactive Gradio Space.',
-    image: 'https://images.ctfassets.net/3viuren4us1n/7MmmorOl3fJ8QhDi6jxrpW/14d2844c5d9094377ecbf0290cfb3732/audio_classification.jpg',
+    image: '/projects/audio-classification.jpg',
     tags: ['PyTorch', 'Librosa', 'Transformers', 'Audio'],
     track: 'research',
     github: 'https://github.com/MDrakib-uddin/Hugging-face-fintuned/blob/main/Fine_tuning_audio_model.ipynb',

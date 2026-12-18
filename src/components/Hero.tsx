@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import {
   ArrowUpRight,
   BookOpen,
+  Check,
+  Copy,
   Download,
+  Eye,
   FolderGit2,
   Mail,
   Sparkles,
@@ -11,6 +15,12 @@ import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { useTerminal } from './TerminalContext';
 import { projects, researchProjects, engineeringProjects } from '../data/projects';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from './ui/dialog';
 
 const researchPillars = [
   'Natural Language Processing (NLP)',
@@ -24,6 +34,18 @@ const researchPillars = [
 
 const Hero = () => {
   const { toggleTerminal } = useTerminal();
+  const [cvOpen, setCvOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('rakibuddinraki2003@gmail.com');
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 1800);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
 
   const titles = [
     'AI Researcher',
@@ -171,14 +193,25 @@ const Hero = () => {
               Publications
             </a>
 
-            <a
-              href="/Rakib-resume.pdf"
-              download
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-colors bg-surface border border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
-            >
-              <Download className="w-4 h-4" />
-              CV (PDF)
-            </a>
+            <div className="inline-flex items-center rounded-xl bg-surface border border-border overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setCvOpen(true)}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-surface-elevated transition-colors"
+              >
+                <Eye className="w-4 h-4 text-primary" />
+                Preview CV
+              </button>
+              <a
+                href="/Rakib-resume.pdf"
+                download
+                title="Download CV (PDF)"
+                aria-label="Download CV (PDF)"
+                className="inline-flex items-center justify-center px-3 py-2.5 border-l border-border text-muted-foreground hover:text-primary hover:bg-surface-elevated transition-colors"
+              >
+                <Download className="w-4 h-4" />
+              </a>
+            </div>
           </motion.div>
 
           {/* Utility row */}
@@ -188,13 +221,31 @@ const Hero = () => {
             transition={{ duration: 0.45, delay: 0.3 }}
             className="flex flex-wrap items-center justify-center gap-6 pt-1 text-xs font-mono text-muted-foreground"
           >
-            <a
-              href="mailto:rakibuddinraki2003@gmail.com"
-              className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5" />
-              rakibuddinraki2003@gmail.com
-            </a>
+            <div className="inline-flex items-center gap-2">
+              <a
+                href="mailto:rakibuddinraki2003@gmail.com"
+                className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                rakibuddinraki2003@gmail.com
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                title="Copy email address"
+                aria-label="Copy email address"
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-border/80 bg-surface text-[10px] hover:border-primary/40 hover:text-primary transition-colors"
+              >
+                {emailCopied ? (
+                  <>
+                    <Check className="w-3 h-3 text-emerald-500" />
+                    <span className="text-emerald-500">Copied</span>
+                  </>
+                ) : (
+                  <Copy className="w-3 h-3" />
+                )}
+              </button>
+            </div>
             <button
               type="button"
               onClick={toggleTerminal}
@@ -235,6 +286,42 @@ const Hero = () => {
           ))}
         </motion.div>
       </div>
+
+      <Dialog open={cvOpen} onOpenChange={setCvOpen}>
+        <DialogContent className="max-w-4xl h-[86vh] flex flex-col p-0 gap-0 bg-surface border-border overflow-hidden">
+          <DialogHeader className="px-5 py-3.5 border-b border-border flex-row items-center justify-between space-y-0 pr-12">
+            <DialogTitle className="font-display text-base font-semibold text-foreground">
+              Curriculum Vitae — Rakib Uddin
+            </DialogTitle>
+            <div className="flex items-center gap-2 text-xs font-mono">
+              <a
+                href="/Rakib-resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground transition-colors"
+              >
+                New tab
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="/Rakib-resume.pdf"
+                download
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-primary-foreground hover:opacity-90"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download PDF
+              </a>
+            </div>
+          </DialogHeader>
+          <div className="flex-1 bg-muted/40">
+            <iframe
+              src="/Rakib-resume.pdf"
+              title="Rakib Uddin Curriculum Vitae"
+              className="w-full h-full border-0"
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };

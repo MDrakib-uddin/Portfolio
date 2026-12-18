@@ -3,7 +3,7 @@ import emailjs from '@emailjs/browser';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
-import { ArrowUpRight, CheckCircle } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle, Copy } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SectionHeading from './motion/SectionHeading';
 import { configuredProfiles } from '../data/profile';
@@ -30,6 +30,17 @@ const Contact = () => {
     type: null,
     message: '',
   });
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('rakibuddinraki2003@gmail.com');
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 1800);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -116,15 +127,35 @@ const Contact = () => {
                   <span className="text-muted-foreground font-mono text-xs uppercase tracking-wider">
                     {link.label}
                   </span>
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                    className="inline-flex items-center gap-1 text-foreground hover:text-primary transition-colors text-sm font-medium"
-                  >
-                    {link.value}
-                    {link.href.startsWith('http') && <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />}
-                  </a>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={link.href}
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
+                      rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                      className="inline-flex items-center gap-1 text-foreground hover:text-primary transition-colors text-sm font-medium"
+                    >
+                      {link.value}
+                      {link.href.startsWith('http') && <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />}
+                    </a>
+                    {link.label === 'Email' && (
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        title="Copy email address"
+                        aria-label="Copy email address"
+                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-border bg-background text-[10px] font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+                      >
+                        {emailCopied ? (
+                          <>
+                            <Check className="w-3 h-3 text-emerald-500" />
+                            <span className="text-emerald-500">Copied</span>
+                          </>
+                        ) : (
+                          <Copy className="w-3 h-3" />
+                        )}
+                      </button>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

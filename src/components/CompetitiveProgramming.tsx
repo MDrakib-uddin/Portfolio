@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { useInView } from 'react-intersection-observer';
 import { GitHubCalendar } from 'react-github-calendar';
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { BarChart3 } from 'lucide-react';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
 
@@ -19,7 +21,7 @@ const platforms = [
     username: '@Rakib731',
     rating: 1294,
     status: 'Pupil',
-    solved: 900,
+    solved: 1100,
     profile: 'https://codeforces.com/profile/Rakib731',
   },
   {
@@ -75,9 +77,8 @@ const PlatformCard = ({ platform, index }: { platform: (typeof platforms)[0]; in
   return (
     <div
       ref={ref}
-      className={`transition-all duration-500 ${
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-      }`}
+      className={`transition-all duration-500 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+        }`}
       style={{ transitionDelay: `${index * 50}ms` }}
     >
       <a
@@ -126,6 +127,7 @@ const PlatformCard = ({ platform, index }: { platform: (typeof platforms)[0]; in
 
 const CompetitiveProgramming = () => {
   const [isDark, setIsDark] = useState(true);
+  const [metricView, setMetricView] = useState<'solved' | 'rating'>('solved');
 
   useEffect(() => {
     const sync = () => setIsDark(document.documentElement.classList.contains('dark'));
@@ -134,6 +136,17 @@ const CompetitiveProgramming = () => {
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => observer.disconnect();
   }, []);
+
+  const chartData =
+    metricView === 'solved'
+      ? platforms.map((p) => ({ name: p.name, value: p.solved, tag: p.status }))
+      : platforms
+        .filter((p) => p.rating > 0)
+        .map((p) => ({ name: p.name, value: p.rating, tag: p.status }));
+
+  const barColors = isDark
+    ? ['#60a5fa', '#22d3ee', '#818cf8', '#34d399', '#a78bfa', '#38bdf8']
+    : ['#2563eb', '#0284c7', '#4f46e5', '#059669', '#7c3aed', '#0ea5e9'];
 
   return (
     <section
@@ -149,11 +162,90 @@ const CompetitiveProgramming = () => {
         />
 
         {/* Balanced 3x2 Platform Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
           {platforms.map((p, i) => (
             <PlatformCard key={p.name} platform={p} index={i} />
           ))}
         </div>
+
+        {/* Interactive Recharts Distribution */}
+        <Reveal className="mb-10 rounded-xl border border-border bg-surface p-5 sm:p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div className="flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-primary" />
+              <h3 className="font-display text-base font-semibold text-foreground">
+                Platform Breakdown
+              </h3>
+            </div>
+            <div
+              className="inline-flex items-center self-start sm:self-auto rounded-lg border border-border bg-background p-1 text-xs font-mono"
+              role="group"
+              aria-label="Competitive programming chart metric"
+            >
+              <button
+                type="button"
+                onClick={() => setMetricView('solved')}
+                aria-pressed={metricView === 'solved'}
+                className={`px-3 py-1 rounded-md transition-colors ${metricView === 'solved'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                  }`}
+              >
+                Solved Problems
+              </button>
+              <button
+                type="button"
+                onClick={() => setMetricView('rating')}
+                aria-pressed={metricView === 'rating'}
+                className={`px-3 py-1 rounded-md transition-colors ${metricView === 'rating'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:text-foreground'
+                  }`}
+              >
+                Ratings
+              </button>
+            </div>
+          </div>
+
+          <div className="h-56 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                  axisLine={{ stroke: 'hsl(var(--border))' }}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <Tooltip
+                  cursor={{ fill: 'hsl(var(--muted) / 0.4)' }}
+                  contentStyle={{
+                    backgroundColor: 'hsl(var(--surface))',
+                    borderColor: 'hsl(var(--border))',
+                    borderRadius: '0.5rem',
+                    fontSize: '12px',
+                    fontFamily: 'JetBrains Mono, monospace',
+                    color: 'hsl(var(--foreground))',
+                  }}
+                  formatter={(value: number) => [
+                    metricView === 'solved' ? `${value}+ solved` : `${value} rating`,
+                    metricView === 'solved' ? 'Problems' : 'Peak / Current',
+                  ]}
+                />
+                <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={48}>
+                  {chartData.map((entry, idx) => (
+                    <Cell key={entry.name} fill={barColors[idx % barColors.length]} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Reveal>
 
         {/* Open Source Contributions */}
         <div>

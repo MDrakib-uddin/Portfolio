@@ -249,7 +249,7 @@ const Publications = () => (
                         rel="noreferrer"
                         className="inline-flex items-center gap-1 text-primary hover:underline"
                       >
-                        Connected
+                        {profile.label === 'ORCID' && profile.note ? profile.note : 'Connected'}
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     ) : (

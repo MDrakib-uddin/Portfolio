@@ -1,6 +1,7 @@
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import TerminalOverlay from '../components/TerminalOverlay';
@@ -54,6 +55,23 @@ const Writeup = () => {
   const previous = index > 0 ? notes[index - 1] : undefined;
   const next = index >= 0 && index < notes.length - 1 ? notes[index + 1] : undefined;
   const emptyRows = writeup ? writeup.results.filter((row) => row.value === null).length : 0;
+  const numericResults = writeup
+    ? writeup.results
+        .map((row) => {
+          if (!row.value) return null;
+          const match = row.value.match(/^(-?\d+(?:\.\d+)?)/);
+          if (!match) return null;
+          const num = Number.parseFloat(match[1]);
+          if (!Number.isFinite(num)) return null;
+          return {
+            name: row.label.length > 28 ? `${row.label.slice(0, 26)}…` : row.label,
+            fullLabel: row.label,
+            value: num,
+            raw: row.value,
+          };
+        })
+        .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    : [];
 
   return (
     <TerminalProvider>
@@ -151,6 +169,55 @@ const Writeup = () => {
                           {emptyRows > 0 && `${emptyRows} row${emptyRows > 1 ? 's' : ''} unrecorded. `}
                           {writeup.resultsNote}
                         </p>
+                      )}
+                      {numericResults.length >= 2 && (
+                        <div className="mt-6 rounded-xl border border-border bg-surface p-4 sm:p-5">
+                          <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-3">
+                            Recorded Metrics Comparison
+                          </p>
+                          <div className="h-52 w-full">
+                            <ResponsiveContainer width="100%" height="100%">
+                              <BarChart
+                                data={numericResults}
+                                layout="vertical"
+                                margin={{ top: 4, right: 18, left: 8, bottom: 4 }}
+                              >
+                                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
+                                <XAxis
+                                  type="number"
+                                  domain={[0, (dataMax: number) => (dataMax <= 1 ? 1 : Math.ceil(dataMax * 1.1))]}
+                                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                                  axisLine={{ stroke: 'hsl(var(--border))' }}
+                                  tickLine={false}
+                                />
+                                <YAxis
+                                  type="category"
+                                  dataKey="name"
+                                  width={150}
+                                  tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                                  axisLine={false}
+                                  tickLine={false}
+                                />
+                                <Tooltip
+                                  cursor={{ fill: 'hsl(var(--muted) / 0.35)' }}
+                                  contentStyle={{
+                                    backgroundColor: 'hsl(var(--surface))',
+                                    borderColor: 'hsl(var(--border))',
+                                    borderRadius: '0.5rem',
+                                    fontSize: '12px',
+                                    fontFamily: 'JetBrains Mono, monospace',
+                                    color: 'hsl(var(--foreground))',
+                                  }}
+                                  formatter={(_val: number, _name: string, props: { payload?: { raw?: string; fullLabel?: string } }) => [
+                                    props.payload?.raw ?? _val,
+                                    props.payload?.fullLabel ?? 'Value',
+                                  ]}
+                                />
+                                <Bar dataKey="value" fill="hsl(var(--primary))" radius={[0, 6, 6, 0]} barSize={20} />
+                              </BarChart>
+                            </ResponsiveContainer>
+                          </div>
+                        </div>
                       )}
                     </Section>
 

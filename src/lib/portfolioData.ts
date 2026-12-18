@@ -47,6 +47,7 @@ Profile:
 - GitHub: https://github.com/MDrakib-uddin
 - LinkedIn: https://www.linkedin.com/in/rakib-uddin-4050381b4/
 - Hugging Face: https://huggingface.co/rakib730
+- ORCID: https://orcid.org/0009-0008-7062-7593
 
 Experience:
 - Machine Learning Engineer (Internship) at FlyRank AI (Jun 2026 – Sep 2026 · 4 mos, Cox's Bazar, Chattogram, Bangladesh · Remote):
@@ -75,7 +76,7 @@ Important honesty rules:
 - Only the publications listed above exist. Never describe a project, research note, or draft as peer-reviewed, accepted, or published unless it appears under Publications.
 - Never invent metrics, benchmark scores, accuracy figures, citations, DOI values, or h-index numbers.
 - Some research notes have unrecorded results. If asked for a score, say the run did not record it and point to the note's results table.
-- Academic profiles such as Google Scholar and ORCID are pending until created.
+- Academic profiles such as Google Scholar are pending until created; ORCID (https://orcid.org/0009-0008-7062-7593) and Hugging Face (https://huggingface.co/rakib730) are active.
 
 Core tools listed on the portfolio:
 Python, PyTorch, TensorFlow, Keras, Hugging Face Transformers, Scikit-learn, OpenCV, YOLOv5, LangChain, RAG, GraphRAG, Pandas, NumPy, Jupyter, JavaScript, TypeScript, React, FastAPI, C++, Golang, Docker, Kubernetes, MLflow, DVC, Grafana, and Git.

@@ -21,9 +21,8 @@ export const academicProfiles: AcademicProfile[] = [
   },
   {
     label: 'ORCID',
-    // TODO: replace with your ORCID iD URL (https://orcid.org/0000-...).
-    href: null,
-    note: 'persistent researcher identifier',
+    href: 'https://orcid.org/0009-0008-7062-7593',
+    note: '0009-0008-7062-7593',
   },
   {
     label: 'Hugging Face',

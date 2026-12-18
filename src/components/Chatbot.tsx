@@ -270,7 +270,7 @@ function localPortfolioAnswer(query: string): string {
     q.includes('resume') ||
     q.includes('যোগাযোগ')
   ) {
-    return `**Contact Rakib Uddin:**\n- **Email:** rakibuddinraki2003@gmail.com\n- **GitHub:** [MDrakib-uddin](https://github.com/MDrakib-uddin)\n- **Hugging Face:** [rakib730](https://huggingface.co/rakib730)\n- **LinkedIn:** [Rakib Uddin](https://www.linkedin.com/in/rakib-uddin-4050381b4/)\n- **CV:** Download directly from the Hero section (\`/Rakib-resume.pdf\`).`;
+    return `**Contact Rakib Uddin:**\n- **Email:** [rakibuddinraki2003@gmail.com](mailto:rakibuddinraki2003@gmail.com)\n- **GitHub:** [MDrakib-uddin](https://github.com/MDrakib-uddin)\n- **ORCID:** [0009-0008-7062-7593](https://orcid.org/0009-0008-7062-7593)\n- **Hugging Face:** [rakib730](https://huggingface.co/rakib730)\n- **LinkedIn:** [Rakib Uddin](https://www.linkedin.com/in/rakib-uddin-4050381b4/)\n- **CV:** Download directly from the Hero section (\`/Rakib-resume.pdf\`).`;
   }
 
   return `I can answer questions about Rakib's **FlyRank AI internship**, **7 research areas** (NLP, VLMs, 3D Vision, Spatial Intelligence, World Models, Embodied AI, XAI), **projects**, **education**, **competitive programming**, **tech stack**, or **contact info**. Try clicking one of the quick topics below or connect a Gemini API key via the key icon above for open-ended AI chat.`;
