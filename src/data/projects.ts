@@ -26,6 +26,8 @@ export interface Project {
   image: string;
   tags: string[];
   track: Track;
+  /** When true, shown in the full /projects archive without crowding the homepage grid. */
+  archiveOnly?: boolean;
   /** Public artifacts only. `null` means nothing is published yet. */
   github: string | null;
   demo: string | null;
@@ -331,8 +333,45 @@ export const projects: Project[] = [
     demo: 'https://github.com/MDrakib-uddin/MLOPS-Capstone',
     demoLabel: 'MLOps Capstone',
   },
+  {
+    slug: 'foodfox-delivery',
+    title: 'FoodFox — Multi-Vendor Food Delivery Platform',
+    description:
+      'Full-stack multi-vendor food ordering and delivery ecosystem with a Next.js App Router + Prisma/PostgreSQL backend, Super Admin Portal, and three Flutter apps for Customers, Sellers, and Riders.',
+    image: '/projects/foodfox-delivery.jpg',
+    tags: ['Flutter', 'Next.js', 'PostgreSQL', 'Prisma'],
+    track: 'engineering',
+    archiveOnly: true,
+    github: 'https://github.com/MDrakib-uddin/FoodFox-Multi-Vendor-Food-Delivery-Platform',
+    demo: null,
+  },
+  {
+    slug: 'quiz-app-flutter',
+    title: 'Quiz App — Flutter & Next.js Full-Stack Platform',
+    description:
+      'Full-stack Bengali quiz platform featuring a Flutter student app with shuffled questions and instant answer review, backed by a Next.js + Prisma + PostgreSQL admin portal and JWT REST API.',
+    image: '/projects/quiz-app-flutter.jpg',
+    tags: ['Flutter', 'Next.js', 'Prisma', 'PostgreSQL'],
+    track: 'engineering',
+    archiveOnly: true,
+    github: 'https://github.com/MDrakib-uddin/Quiz-App-using-Flutter',
+    demo: null,
+  },
+  {
+    slug: 'vacation-rental-booking',
+    title: 'Vacation Rental — Hotel Booking System',
+    description:
+      'PHP and MySQL hotel and vacation rental booking platform with room availability search, OTP email verification via PHPMailer, payment confirmation flow, and an admin management dashboard.',
+    image: '/projects/vacation-rental-booking.jpg',
+    tags: ['PHP', 'MySQL', 'PDO', 'Bootstrap'],
+    track: 'engineering',
+    archiveOnly: true,
+    github: 'https://github.com/MDrakib-uddin/Vacation-Rental-A-Hotel-Booking-System',
+    demo: null,
+  },
 ];
 
+export const featuredProjects = projects.filter((project) => !project.archiveOnly);
 export const researchProjects = projects.filter((project) => project.track === 'research');
 export const engineeringProjects = projects.filter((project) => project.track === 'engineering');
 

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import ForceGraph2D, { type ForceGraphMethods, type NodeObject, type LinkObject } from 'react-force-graph-2d';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, FileText, RotateCcw } from 'lucide-react';
-import { projects, type Project } from '../data/projects';
+import { featuredProjects, type Project } from '../data/projects';
 
 type NodeKind = 'area' | 'project-research' | 'project-engineering' | 'tool';
 
@@ -159,7 +159,7 @@ const ResearchGraph = () => {
       }
     }
 
-    for (const project of projects) {
+    for (const project of featuredProjects) {
       nodes.push({
         id: `proj-${project.slug}`,
         label: project.title,
@@ -206,7 +206,7 @@ const ResearchGraph = () => {
   const connectedProjects = useMemo(() => {
     if (!selectedNode) return [];
     if (selectedNode.project) return [selectedNode.project];
-    return projects.filter((p) => connectedIds.has(`proj-${p.slug}`));
+    return featuredProjects.filter((p) => connectedIds.has(`proj-${p.slug}`));
   }, [selectedNode, connectedIds]);
 
   const colors = useMemo(

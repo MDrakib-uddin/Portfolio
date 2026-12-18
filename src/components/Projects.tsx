@@ -6,7 +6,7 @@ import ProjectCard from './ProjectCard';
 import ProjectQuickModal from './ProjectQuickModal';
 import SectionHeading from './motion/SectionHeading';
 import { staggerContainer, viewportOnce } from './motion/variants';
-import { projects, type Project, type Track } from '../data/projects';
+import { featuredProjects, projects, type Project, type Track } from '../data/projects';
 import { FILTER_PROJECTS_EVENT, matchProjectsByQuery } from '../lib/skillProjectMatch';
 
 type Filter = Track | 'all';
@@ -35,7 +35,8 @@ const Projects = () => {
   }, []);
 
   const visible = useMemo(() => {
-    const byTrack = filter === 'all' ? projects : projects.filter((p) => p.track === filter);
+    const byTrack =
+      filter === 'all' ? featuredProjects : featuredProjects.filter((p) => p.track === filter);
     if (!query.trim()) return byTrack;
     const matched = new Set(matchProjectsByQuery(query).map((p) => p.slug));
     return byTrack.filter((p) => matched.has(p.slug));
@@ -61,8 +62,8 @@ const Projects = () => {
               const isActive = filter === option.value;
               const count =
                 option.value === 'all'
-                  ? projects.length
-                  : projects.filter((project) => project.track === option.value).length;
+                  ? featuredProjects.length
+                  : featuredProjects.filter((project) => project.track === option.value).length;
 
               return (
                 <button
@@ -110,7 +111,7 @@ const Projects = () => {
               to="/projects"
               className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors shrink-0"
             >
-              Full archive view
+              Full archive ({projects.length})
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

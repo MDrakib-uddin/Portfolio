@@ -14,7 +14,7 @@ import {
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import { useTerminal } from './TerminalContext';
-import { projects, researchProjects, engineeringProjects } from '../data/projects';
+import { featuredProjects, projects, researchProjects } from '../data/projects';
 import {
   Dialog,
   DialogContent,
@@ -74,7 +74,7 @@ const Hero = () => {
     {
       label: 'Portfolio Archive',
       value: `${projects.length} Projects`,
-      sub: `${researchProjects.length} Research Notes · ${engineeringProjects.length} ML Systems`,
+      sub: `${researchProjects.length} Research · ${featuredProjects.length - researchProjects.length} ML & ${projects.length - featuredProjects.length} Full-Stack`,
       href: '#projects',
     },
     {

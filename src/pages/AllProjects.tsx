@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Search, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ProjectCard from '../components/ProjectCard';
+import ProjectQuickModal from '../components/ProjectQuickModal';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import TerminalOverlay from '../components/TerminalOverlay';
 import { TerminalProvider } from '../components/TerminalContext';
-import { projects, type Track } from '../data/projects';
+import { projects, type Project, type Track } from '../data/projects';
+import { matchProjectsByQuery } from '../lib/skillProjectMatch';
 import { staggerContainer } from '../components/motion/variants';
 
 type Filter = Track | 'all';
@@ -21,9 +23,15 @@ const filters: { label: string; value: Filter }[] = [
 const AllProjects = () => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<Filter>('all');
+  const [query, setQuery] = useState('');
+  const [quickProject, setQuickProject] = useState<Project | null>(null);
 
-  const visible =
-    filter === 'all' ? projects : projects.filter((project) => project.track === filter);
+  const visible = useMemo(() => {
+    const byTrack = filter === 'all' ? projects : projects.filter((p) => p.track === filter);
+    if (!query.trim()) return byTrack;
+    const matched = new Set(matchProjectsByQuery(query).map((p) => p.slug));
+    return byTrack.filter((p) => matched.has(p.slug));
+  }, [filter, query]);
 
   return (
     <TerminalProvider>
@@ -55,51 +63,110 @@ const AllProjects = () => {
                 transition={{ delay: 0.1 }}
                 className="mt-4 text-muted-foreground max-w-2xl text-sm sm:text-base leading-relaxed"
               >
-                Reproducible machine-learning research experiments and production engineering systems in one archive.
+                Reproducible machine-learning research experiments, ML engineering pipelines, and full-stack software systems in one archive.
               </motion.p>
             </div>
 
-            {/* Track filter */}
-            <div className="flex flex-wrap items-center gap-3 mb-10" role="group" aria-label="Filter by track">
-              {filters.map((option) => {
-                const isActive = filter === option.value;
-                const count =
-                  option.value === 'all'
-                    ? projects.length
-                    : projects.filter((project) => project.track === option.value).length;
+            {/* Track & Keyword filter */}
+            <div
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10"
+              role="group"
+              aria-label="Filter by track or keyword"
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                {filters.map((option) => {
+                  const isActive = filter === option.value;
+                  const count =
+                    option.value === 'all'
+                      ? projects.length
+                      : projects.filter((project) => project.track === option.value).length;
 
-                return (
+                  return (
+                    <button
+                      key={option.value}
+                      onClick={() => setFilter(option.value)}
+                      aria-pressed={isActive}
+                      className={`px-4 py-2 rounded-xl text-xs font-mono border transition-all duration-200 active:scale-[0.97] ${
+                        isActive
+                          ? 'bg-primary text-primary-foreground border-primary shadow-sm'
+                          : 'bg-surface text-muted-foreground border-border hover:text-foreground hover:border-primary/40'
+                      }`}
+                    >
+                      {option.label}
+                      <span className="ml-2 opacity-75">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative sm:w-64">
+                <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Filter by stack, tag..."
+                  className="w-full bg-surface border border-border rounded-xl pl-8 pr-8 py-2 text-xs font-mono text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary/60"
+                  aria-label="Search archive projects"
+                />
+                {query && (
                   <button
-                    key={option.value}
-                    onClick={() => setFilter(option.value)}
-                    aria-pressed={isActive}
-                    className={`px-4 py-2 rounded-xl text-xs font-mono border transition-all duration-200 active:scale-[0.97] ${
-                      isActive
-                        ? 'bg-primary text-primary-foreground border-primary shadow-sm'
-                        : 'bg-surface text-muted-foreground border-border hover:text-foreground hover:border-primary/40'
-                    }`}
+                    type="button"
+                    onClick={() => setQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    aria-label="Clear filter"
                   >
-                    {option.label}
-                    <span className="ml-2 opacity-75">{count}</span>
+                    <X className="w-3.5 h-3.5" />
                   </button>
-                );
-              })}
+                )}
+              </div>
             </div>
 
             {/* Grid */}
-            <motion.div
-              key={filter}
-              variants={staggerContainer}
-              initial="hidden"
-              animate="visible"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              {visible.map((project) => (
-                <ProjectCard key={project.title} project={project} />
-              ))}
-            </motion.div>
+            {visible.length === 0 ? (
+              <div className="rounded-xl border border-border bg-surface p-10 text-center space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  No archive projects matched <span className="font-mono text-foreground">&quot;{query}&quot;</span>.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFilter('all');
+                    setQuery('');
+                  }}
+                  className="px-3.5 py-1.5 rounded-lg bg-primary/10 border border-primary/25 text-xs font-mono text-primary hover:bg-primary/15"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+              <motion.div
+                key={`${filter}-${query}`}
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {visible.map((project) => (
+                  <ProjectCard
+                    key={project.slug}
+                    project={project}
+                    onQuickView={(proj) => setQuickProject(proj)}
+                    onTagClick={(tag) => setQuery(tag)}
+                  />
+                ))}
+              </motion.div>
+            )}
           </div>
         </main>
+
+        <ProjectQuickModal
+          project={quickProject}
+          open={Boolean(quickProject)}
+          onOpenChange={(open) => {
+            if (!open) setQuickProject(null);
+          }}
+        />
 
         <Footer />
       </div>
