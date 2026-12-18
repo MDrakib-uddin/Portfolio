@@ -27,8 +27,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-				display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+				sans: ['"Times New Roman"', '"Tinos"', 'Times', 'Georgia', 'serif'],
+				display: ['"Times New Roman"', '"Tinos"', 'Times', 'Georgia', 'serif'],
 				mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
 			},
 			colors: {

@@ -43,7 +43,7 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      setScrolled(scrollY > 36);
+      setScrolled(scrollY > 24);
 
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
@@ -64,7 +64,7 @@ const Header = () => {
       setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -86,10 +86,8 @@ const Header = () => {
       return;
     }
     const headerHeight = headerRef.current?.offsetHeight || 0;
-    const elementPosition = element.offsetTop - headerHeight;
-
     window.scrollTo({
-      top: elementPosition,
+      top: element.offsetTop - headerHeight,
       behavior: 'smooth',
     });
   };
@@ -109,21 +107,21 @@ const Header = () => {
     <>
       <div className="fixed top-0 left-0 w-full h-[2px] bg-border/30 z-[60]">
         <div
-          className="h-full bg-primary transition-all duration-200 ease-out"
+          className="h-full bg-primary transition-all duration-150 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
       <header
         ref={headerRef}
-        className={`fixed top-0 w-full z-50 transition-all duration-300 font-sans ${
+        className={`fixed top-0 w-full z-50 transition-all duration-200 font-sans border-b ${
           scrolled
-            ? 'bg-background/90 backdrop-blur-md border-b border-border'
-            : 'bg-transparent border-b border-transparent'
+            ? 'bg-background/90 backdrop-blur-md border-border shadow-sm'
+            : 'bg-background/70 backdrop-blur-sm border-border/50'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="flex justify-between items-center py-4">
+          <div className="flex justify-between items-center h-16">
             {/* Brand */}
             <a
               href="#"
@@ -144,14 +142,17 @@ const Header = () => {
                 <span className="font-display text-sm font-semibold text-foreground tracking-wide block leading-none">
                   Rakib Uddin
                 </span>
-                <span className="text-[11px] text-muted-foreground font-mono hidden sm:block mt-1">
-                  AI Researcher &amp; Engineer
+                <span className="text-[10px] text-muted-foreground font-mono hidden sm:block mt-1">
+                  AI Researcher &amp; ML Engineer
                 </span>
               </div>
             </a>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-6" role="navigation">
+            <nav
+              className="hidden lg:flex items-center gap-1 rounded-full border border-border bg-surface/80 px-2 py-1"
+              role="navigation"
+            >
               {navItems.map((item) => {
                 const isActive = activeSection === item.href.slice(1);
                 return (
@@ -162,27 +163,24 @@ const Header = () => {
                       e.preventDefault();
                       scrollToSection(item.href);
                     }}
-                    className={`text-xs font-mono tracking-wide transition-colors relative py-1 ${
+                    className={`px-3 py-1 rounded-full text-xs font-mono transition-colors ${
                       isActive
-                        ? 'text-primary font-medium'
+                        ? 'bg-primary text-primary-foreground font-medium'
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     {item.name}
-                    {isActive && (
-                      <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-primary rounded-full" />
-                    )}
                   </a>
                 );
               })}
             </nav>
 
             {/* Controls & CTA */}
-            <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden lg:flex items-center gap-2">
               <ThemeToggle />
               <button
                 onClick={toggleTerminal}
-                className="w-9 h-9 rounded-lg border border-border/60 bg-surface/70 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                className="w-9 h-9 rounded-lg border border-border bg-surface flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
                 aria-label="Toggle terminal mode"
                 title="Open Terminal Mode"
               >
@@ -190,7 +188,7 @@ const Header = () => {
               </button>
               <a
                 href="https://github.com/MDrakib-uddin"
-                className="w-9 h-9 rounded-lg border border-border/60 bg-surface/70 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                className="w-9 h-9 rounded-lg border border-border bg-surface flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
@@ -199,7 +197,7 @@ const Header = () => {
               </a>
 
               <button
-                className="ml-2 text-xs font-mono font-medium text-primary-foreground bg-primary px-4 py-2 rounded-lg hover:opacity-90 transition-opacity"
+                className="ml-1 text-xs font-mono font-medium text-primary-foreground bg-primary px-4 py-2 rounded-lg hover:opacity-90 transition-opacity"
                 onClick={() => scrollToSection('#contact')}
               >
                 Contact
@@ -221,7 +219,7 @@ const Header = () => {
 
           {/* Mobile Menu */}
           {isMenuOpen && (
-            <div className="lg:hidden fixed inset-0 top-[65px] bg-background/95 backdrop-blur-xl z-50 border-t border-border">
+            <div className="lg:hidden fixed inset-0 top-16 bg-background/95 backdrop-blur-xl z-50 border-t border-border">
               <nav className="flex flex-col p-6 h-full overflow-y-auto">
                 {navItems.map((item) => (
                   <a

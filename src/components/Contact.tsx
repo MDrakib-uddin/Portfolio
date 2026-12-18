@@ -78,22 +78,22 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24 bg-background border-t border-border font-sans">
+    <section id="contact" className="py-20 bg-surface/30 border-t border-border font-sans">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <SectionHeading
           eyebrow="Contact"
           title="Let's collaborate or build together."
           description="Open to AI/ML research collaborations, supervised research tracks, internships, and ML engineering roles."
-          className="mb-12"
+          className="mb-10"
         />
 
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
-          <div className="lg:w-5/12 space-y-8">
-            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 space-y-1 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="rounded-xl border border-border bg-surface p-6 space-y-1">
               {contactLinks.map((link) => (
                 <div
                   key={link.label}
-                  className="flex justify-between items-center py-3.5 border-b border-border/70 last:border-0 group"
+                  className="flex justify-between items-center py-3 border-b border-border/70 last:border-0"
                 >
                   <span className="text-muted-foreground font-mono text-xs uppercase tracking-wider">
                     {link.label}
@@ -112,15 +112,15 @@ const Contact = () => {
             </div>
 
             {configuredProfiles.length > 0 && (
-              <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-sm">
-                <p className="text-xs font-mono text-primary uppercase tracking-wider mb-4">
+              <div className="rounded-xl border border-border bg-surface p-6">
+                <p className="text-xs font-mono text-primary uppercase tracking-wider mb-3">
                   Academic &amp; Model Profiles
                 </p>
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {configuredProfiles.map((profile) => (
                     <div
                       key={profile.label}
-                      className="flex items-baseline justify-between gap-4 border-b border-border/60 last:border-0 pb-2.5 last:pb-0"
+                      className="flex items-baseline justify-between gap-4 border-b border-border/60 last:border-0 pb-2 last:pb-0"
                     >
                       <a
                         href={profile.href}
@@ -143,10 +143,10 @@ const Contact = () => {
             )}
           </div>
 
-          <div className="lg:w-7/12">
-            <div className="rounded-2xl bg-surface border border-border p-7 sm:p-10 shadow-sm">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-7">
+            <div className="rounded-xl bg-surface border border-border p-6 sm:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label htmlFor="name" className="block text-xs font-mono text-muted-foreground mb-2 uppercase">
                       Full Name
@@ -159,7 +159,7 @@ const Contact = () => {
                       placeholder="Dr. / Eng. Name"
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full bg-background border border-border rounded-xl px-4 py-3 h-11 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-1 focus-visible:ring-primary"
+                      className="w-full bg-background border border-border rounded-lg px-4 h-11 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-1 focus-visible:ring-primary"
                     />
                   </div>
 
@@ -175,7 +175,7 @@ const Contact = () => {
                       placeholder="name@institution.edu"
                       value={formData.email}
                       onChange={handleChange}
-                      className="w-full bg-background border border-border rounded-xl px-4 py-3 h-11 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-1 focus-visible:ring-primary"
+                      className="w-full bg-background border border-border rounded-lg px-4 h-11 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-1 focus-visible:ring-primary"
                     />
                   </div>
                 </div>
@@ -192,11 +192,11 @@ const Contact = () => {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-1 focus-visible:ring-primary resize-none"
+                    className="w-full bg-background border border-border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-1 focus-visible:ring-primary resize-none"
                   />
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
                   <div className="flex-1 w-full">
                     {status.type && (
                       <motion.div
@@ -215,7 +215,7 @@ const Contact = () => {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto rounded-xl bg-primary text-primary-foreground hover:opacity-90 px-8 h-11 text-sm font-medium transition-opacity shadow-glow-indigo disabled:opacity-50"
+                    className="w-full sm:w-auto rounded-lg bg-primary text-primary-foreground hover:opacity-90 px-8 h-11 text-sm font-medium transition-opacity disabled:opacity-50"
                   >
                     {isSubmitting ? 'Sending...' : 'Send Message'}
                   </Button>

@@ -187,20 +187,20 @@ const PublicationRow = ({ pub }: { pub: Publication }) => {
 const Publications = () => (
   <section
     id="publications"
-    className="py-20 sm:py-24 bg-background border-t border-border font-sans"
+    className="py-20 bg-background border-t border-border font-sans"
   >
     <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
       <SectionHeading
         eyebrow="Publications"
         title="Papers, preprints & manuscripts."
         description="Academic publications, workshop submissions, and preprints with verifiable links and BibTeX citations."
-        className="mb-12"
+        className="mb-10"
       />
 
       {publications.length === 0 ? (
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 rounded-xl border border-border bg-surface p-7 sm:p-9 flex flex-col justify-between">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-7 rounded-xl border border-border bg-surface p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-muted border border-border text-[11px] font-mono text-muted-foreground uppercase tracking-wider mb-4">
                   <BookOpen className="w-3.5 h-3.5 text-primary" />
@@ -210,11 +210,11 @@ const Publications = () => (
                   Publications will be listed here.
                 </h3>
                 <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
-                  This section is reserved for upcoming peer-reviewed papers, workshop manuscripts, and arXiv preprints in NLP, Vision-Language Models, 3D Vision, Spatial Intelligence, World Models, Embodied AI, and Explainable AI.
+                  Reserved for upcoming peer-reviewed papers, workshop manuscripts, and arXiv preprints with full abstracts, links, and BibTeX citations.
                 </p>
               </div>
 
-              <div className="mt-7 pt-5 border-t border-border flex flex-wrap items-center gap-6 text-xs font-mono">
+              <div className="mt-6 pt-5 border-t border-border flex flex-wrap items-center gap-6 text-xs font-mono">
                 <a
                   href="#projects"
                   className="inline-flex items-center gap-2 text-primary hover:underline font-medium"
@@ -231,45 +231,32 @@ const Publications = () => (
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-xl border border-border bg-surface p-7 sm:p-9 flex flex-col justify-between space-y-6">
-              <div>
-                <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">
-                  Researcher Profiles
-                </p>
-                <div className="space-y-2.5">
-                  {academicProfiles.map((profile) => (
-                    <div
-                      key={profile.label}
-                      className="flex items-center justify-between py-2 border-b border-border/70 last:border-0 text-xs font-mono"
-                    >
-                      <span className="text-muted-foreground">{profile.label}</span>
-                      {profile.href ? (
-                        <a
-                          href={profile.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-primary hover:underline"
-                        >
-                          Connected
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      ) : (
-                        <span className="text-muted-foreground/70">Pending</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-border">
-                <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">
-                  Planned Entry Metadata
-                </p>
-                <ul className="space-y-1.5 text-xs font-mono text-muted-foreground">
-                  <li>/ Title, authors, venue, and publication year</li>
-                  <li>/ PDF, arXiv, DOI, and reproducible code links</li>
-                  <li>/ Expandable abstract and BibTeX citation</li>
-                </ul>
+            <div className="lg:col-span-5 rounded-xl border border-border bg-surface p-6 sm:p-8 flex flex-col justify-center">
+              <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">
+                Researcher Profiles
+              </p>
+              <div className="space-y-3">
+                {academicProfiles.map((profile) => (
+                  <div
+                    key={profile.label}
+                    className="flex items-center justify-between py-2.5 border-b border-border/70 last:border-0 text-xs font-mono"
+                  >
+                    <span className="text-muted-foreground">{profile.label}</span>
+                    {profile.href ? (
+                      <a
+                        href={profile.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-primary hover:underline"
+                      >
+                        Connected
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <span className="text-muted-foreground/70">Pending</span>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
           </div>

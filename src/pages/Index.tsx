@@ -3,7 +3,6 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 const Hero = lazy(() => import('../components/Hero'));
 const About = lazy(() => import('../components/About'));
-const TrackTicker = lazy(() => import('../components/TrackTicker'));
 const Experience = lazy(() => import('../components/Experience'));
 const ResearchInterests = lazy(() => import('../components/ResearchInterests'));
 const Publications = lazy(() => import('../components/Publications'));
@@ -31,7 +30,6 @@ const Index = () => {
           <main>
             <Hero />
             <About />
-            <TrackTicker />
             <Experience />
             <ResearchInterests />
             <Publications />

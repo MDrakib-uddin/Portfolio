@@ -9,7 +9,6 @@ import {
   Languages,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import Reveal from './motion/Reveal';
 import SectionHeading from './motion/SectionHeading';
 import { staggerContainer, staggerItem, viewportOnce } from './motion/variants';
 
@@ -34,7 +33,7 @@ const researchAreas = [
     icon: Box,
     code: '03',
     title: '3D Vision',
-    focus: 'Geometric Perception & Scene Reconstruction',
+    focus: 'Geometric Perception & Reconstruction',
     description:
       'Learning geometric representations from visual observations, depth cues, and multi-view structures for robust scene understanding.',
   },
@@ -50,7 +49,7 @@ const researchAreas = [
     icon: Globe2,
     code: '05',
     title: 'World Models',
-    focus: 'Predictive Dynamics & Latent Simulation',
+    focus: 'Predictive Dynamics & Simulation',
     description:
       'Internal predictive models that capture environment dynamics and support counterfactual imagination and long-horizon planning.',
   },
@@ -66,7 +65,7 @@ const researchAreas = [
     icon: FileSearch,
     code: '07',
     title: 'Explainable AI (XAI)',
-    focus: 'Interpretability, Attribution & Failure Analysis',
+    focus: 'Interpretability & Failure Analysis',
     description:
       'Making model predictions inspectable through feature attribution, error taxonomy, calibration analysis, and transparent failure reporting.',
   },
@@ -75,28 +74,29 @@ const researchAreas = [
 const ResearchInterests = () => (
   <section
     id="research-interests"
-    className="py-20 sm:py-24 bg-background border-t border-border font-sans"
+    className="py-20 bg-surface/30 border-t border-border font-sans"
   >
     <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
       <SectionHeading
         eyebrow="Research Areas"
         title="Core directions in modern AI research."
         description="Investigating how language, vision, 3D geometry, and predictive world models combine to form transparent, spatially grounded embodied agents."
-        className="mb-12"
+        className="mb-10"
       />
 
+      {/* Symmetrical 2x4 grid on desktop (7 areas + 1 collaboration card = 8 equal cards) */}
       <motion.div
         variants={staggerContainer}
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
       >
         {researchAreas.map((area) => (
           <motion.article
             key={area.title}
             variants={staggerItem}
-            className="group rounded-xl border border-border bg-surface p-6 transition-colors hover:border-primary/45 flex flex-col justify-between"
+            className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-primary/45 flex flex-col justify-between h-full"
           >
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -107,38 +107,42 @@ const ResearchInterests = () => (
                   {area.code}
                 </span>
               </div>
-              <h3 className="font-display text-base font-semibold text-foreground mb-1">
+              <h3 className="font-display text-base font-semibold text-foreground mb-1 leading-snug">
                 {area.title}
               </h3>
-              <p className="text-[11px] font-mono text-primary mb-3">
+              <p className="text-[11px] font-mono text-primary mb-2.5">
                 {area.focus}
               </p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                 {area.description}
               </p>
             </div>
           </motion.article>
         ))}
 
+        {/* 8th Card to complete symmetrical 4x2 grid */}
         <motion.article
           variants={staggerItem}
-          className="rounded-xl border border-primary/25 bg-primary/5 p-6 flex flex-col justify-between md:col-span-1 lg:col-span-2"
+          className="rounded-xl border border-primary/30 bg-primary/5 p-5 flex flex-col justify-between h-full"
         >
           <div>
-            <p className="text-[11px] font-mono uppercase tracking-wider text-primary mb-2">
-              Research Collaboration
-            </p>
-            <h3 className="font-display text-lg font-semibold text-foreground mb-2">
-              Open to Research Internships, Labs &amp; Co-Authorship
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-primary">
+                Collaboration
+              </span>
+              <span className="text-[11px] font-mono text-primary">08</span>
+            </div>
+            <h3 className="font-display text-base font-semibold text-foreground mb-2 leading-snug">
+              Open to Research Labs &amp; Co-Authorship
             </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
-              Interested in collaborating on empirical studies, benchmark design, model interpretability, and multimodal or spatial AI systems. Reproducible code and transparent failure analysis are central to my workflow.
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Interested in empirical studies, benchmark design, interpretability, and multimodal or spatial AI systems with reproducible code.
             </p>
           </div>
-          <div className="mt-6">
+          <div className="mt-5 pt-3 border-t border-primary/15">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 text-xs font-mono font-medium text-primary hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-primary hover:underline"
             >
               Discuss a research topic
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -146,12 +150,6 @@ const ResearchInterests = () => (
           </div>
         </motion.article>
       </motion.div>
-
-      <Reveal delay={0.1}>
-        <p className="mt-8 text-xs font-mono text-muted-foreground leading-relaxed max-w-3xl">
-          Current applied experiments in NLP, Vision, and Audio are documented in the Projects section below, with ongoing formal research studies targeted toward the core areas above.
-        </p>
-      </Reveal>
     </div>
   </section>
 );

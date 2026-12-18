@@ -85,14 +85,14 @@ const skillCategories = [
 const Skills = () => (
   <section
     id="skills"
-    className="py-20 sm:py-24 bg-background border-t border-border font-sans"
+    className="py-20 bg-surface/30 border-t border-border font-sans"
   >
     <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
       <SectionHeading
         eyebrow="Technical Stack"
         title="Tools across research & production"
         description="Organized by role in the AI lifecycle — from exploratory training and RAG pipelines to containerized MLOps deployment."
-        className="mb-12"
+        className="mb-10"
       />
 
       <motion.div
@@ -106,26 +106,26 @@ const Skills = () => (
           <motion.section
             key={category.title}
             variants={staggerItem}
-            className="group/category rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:border-primary/40 shadow-sm"
+            className="rounded-xl border border-border bg-surface p-6 transition-colors hover:border-primary/40 flex flex-col h-full"
           >
-            <div className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${category.accent}`}>
-              <category.icon className="w-5 h-5" aria-hidden="true" />
+            <div className={`w-9 h-9 rounded-lg border flex items-center justify-center mb-4 ${category.accent}`}>
+              <category.icon className="w-4 h-4" aria-hidden="true" />
             </div>
             <h3 className="font-display text-base font-semibold text-foreground mb-1">
               {category.title}
             </h3>
-            <p className="text-xs text-muted-foreground mb-5 pb-4 border-b border-border/70">
+            <p className="text-xs text-muted-foreground mb-4 pb-3 border-b border-border/70">
               {category.subtitle}
             </p>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 flex-1">
               {category.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="group flex items-center gap-3 text-muted-foreground transition-colors duration-200 hover:text-foreground"
+                  className="flex items-center gap-2.5 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <skill.icon
                     aria-hidden="true"
-                    className="w-4 h-4 text-primary/75 transition-colors duration-200 group-hover:text-primary shrink-0"
+                    className="w-4 h-4 text-primary/75 shrink-0"
                   />
                   <span className="text-xs sm:text-sm">{skill.name}</span>
                 </li>

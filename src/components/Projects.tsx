@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import ProjectCard from './ProjectCard';
-import Reveal from './motion/Reveal';
 import SectionHeading from './motion/SectionHeading';
 import { staggerContainer, viewportOnce } from './motion/variants';
 import { projects, type Track } from '../data/projects';
@@ -23,13 +22,13 @@ const Projects = () => {
     filter === 'all' ? projects : projects.filter((project) => project.track === filter);
 
   return (
-    <section id="projects" className="py-20 sm:py-24 bg-background border-t border-border font-sans">
+    <section id="projects" className="py-20 bg-surface/30 border-t border-border font-sans">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <SectionHeading
           eyebrow="Projects"
           title="Research experiments & ML engineering systems"
           description="All research experiments and production ML applications unified in one place, complete with reproducible notebooks, model cards, and technical notes."
-          className="mb-10"
+          className="mb-8"
         />
 
         <div
@@ -51,10 +50,11 @@ const Projects = () => {
                   type="button"
                   onClick={() => setFilter(option.value)}
                   aria-pressed={isActive}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-colors ${isActive
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'bg-surface text-muted-foreground border-border hover:text-foreground hover:border-primary/40'
-                    }`}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-colors ${
+                    isActive
+                      ? 'bg-primary text-primary-foreground border-primary'
+                      : 'bg-surface text-muted-foreground border-border hover:text-foreground hover:border-primary/40'
+                  }`}
                 >
                   {option.label}
                   <span className="ml-2 opacity-75">{count}</span>
@@ -72,24 +72,21 @@ const Projects = () => {
           </Link>
         </div>
 
+        {/* 2-column grid for balanced 4x2 symmetry on All (8) */}
         <motion.div
           key={filter}
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className={`grid grid-cols-1 gap-6 ${
+            filter === 'engineering' ? 'md:grid-cols-3' : 'md:grid-cols-2'
+          }`}
         >
           {visible.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </motion.div>
-
-        <Reveal delay={0.1}>
-          <p className="text-xs font-mono text-muted-foreground leading-relaxed mt-8 max-w-3xl">
-            Research entries link to structured experiment notes detailing the setup, method, unrecorded baseline rows, and expected failure modes.
-          </p>
-        </Reveal>
       </div>
     </section>
   );
