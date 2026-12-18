@@ -1,26 +1,98 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rakib Uddin's Portfolio</title>
-    <meta name="description" content="Professional portfolio of a machine learning engineer showcasing projects and skills in AI, data science, and software development.">
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rakib-portfolio.com/" />
-    <meta property="og:title" content="Rakib Uddin's Portfolio" />
-    <meta property="og:description" content="Professional portfolio of a machine learning engineer showcasing projects and skills in AI, data science, and software development." />
-    <meta property="og:image" content="https://media.istockphoto.com/id/480412341/photo/portrait-pomeranian-dog.jpg?s=612x612&w=0&k=20&c=E0rSqNXQF_z6k44g0GiPtXrA9ZzdgBdh-jnYR3PokvI=" />
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://rakib-portfolio.com/" />
-    <meta name="twitter:title" content="Rakib Uddin's Portfolio" />
-    <meta name="twitter:description" content="Professional portfolio of a machine learning engineer showcasing projects and skills in AI, data science, and software development." />
-    <meta name="twitter:image" content="https://media.istockphoto.com/id/480412341/photo/portrait-pomeranian-dog.jpg?s=612x612&w=0&k=20&c=E0rSqNXQF_z6k44g0GiPtXrA9ZzdgBdh-jnYR3PokvI=" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <title>Rakib Uddin | AI Researcher & Machine Learning Engineer</title>
+  <meta name="description"
+    content="Rakib Uddin — AI Researcher focusing on Natural Language Processing (NLP), Vision-Language Models (VLMs), 3D Vision, Spatial Intelligence, World Models, Embodied AI, and Explainable AI (XAI)." />
+  <meta property="og:title" content="Rakib Uddin | AI Researcher & Machine Learning Engineer" />
+  <meta property="og:description"
+    content="AI Researcher in NLP, VLMs, 3D Vision, Spatial Intelligence, World Models, Embodied AI, and XAI — plus ML engineering systems." />
+  <meta property="og:image" content="/og-image.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #0b0f17;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    #root {
+      min-height: 100vh;
+    }
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #0b0f17;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loading" class="loading">
+    <div style="text-align: center; color: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+      <div
+        style="width: 32px; height: 32px; border: 2px solid rgba(148, 163, 184, 0.2); border-top: 2px solid #60a5fa; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px;">
+      </div>
+      <div>Loading portfolio...</div>
+    </div>
+  </div>
+
+  <div id="root"></div>
+
+  <style>
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+
+  <script type="module" src="/src/main.tsx"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').then(function (registration) {
+          console.log('SW registered: ', registration);
+        }).catch(function (registrationError) {
+          console.log('SW registration failed: ', registrationError);
+        });
+      });
+    }
+
+    window.addEventListener('load', function () {
+      setTimeout(() => {
+        const loading = document.getElementById('loading');
+        if (loading) {
+          loading.style.opacity = '0';
+          loading.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => loading.remove(), 250);
+        }
+      }, 250);
+    });
+  </script>
+</body>
+
 </html>

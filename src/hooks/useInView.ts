@@ -1,50 +1,26 @@
-import { useState, useEffect, RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-interface UseInViewOptions {
-  threshold?: number;
-  rootMargin?: string;
-  once?: boolean;
-}
-
-export function useInView(
-  ref: RefObject<Element>,
-  {
-    threshold = 0.1,
-    rootMargin = '0px',
-    once = false,
-  }: UseInViewOptions = {}
-): boolean {
-  const [isIntersecting, setIntersecting] = useState<boolean>(false);
+export const useInView = <T extends HTMLElement>(options?: IntersectionObserverInit) => {
+  const ref = useRef<T | null>(null);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Update state when observer callback fires
-        setIntersecting(entry.isIntersecting);
-        
-        // Unobserve if it should only trigger once and is currently intersecting
-        if (entry.isIntersecting && once) {
+        if (entry.isIntersecting) {
+          setInView(true);
           observer.unobserve(entry.target);
         }
       },
-      {
-        rootMargin,
-        threshold,
-      }
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.1, ...(options || {}) }
     );
-    
-    const currentRef = ref.current;
-    
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-    
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, [ref, rootMargin, threshold, once]);
-  
-  return isIntersecting;
-}
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [options]);
+
+  return { ref, inView } as const;
+};

@@ -1,35 +1,39 @@
-import React from 'react';
-import Navbar from './components/layout/Navbar';
-import Hero from './components/sections/Hero';
-import Projects from './components/sections/Projects';
-import Skills from './components/sections/Skills';
-import About from './components/sections/About';
-import MLDemo from './components/sections/MLDemo';
-import CompetitiveProgramming from './components/sections/CompetitiveProgramming';
-import Contact from './components/sections/Contact';
-import Footer from './components/layout/Footer';
-import { ThemeProvider } from './contexts/ThemeContext';
-import BackgroundGrid from './components/layout/BackgroundGrid';
+import { lazy, Suspense } from "react";
+import { Toaster } from "./components/ui/toaster";
+import { Toaster as Sonner } from "./components/ui/sonner";
+import { TooltipProvider } from "./components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
+import AllProjects from "./pages/AllProjects";
+import Writeup from "./pages/Writeup";
 
-function App() {
-  return (
-    <ThemeProvider>
-      <BackgroundGrid />
-      <div className="min-h-screen text-gray-900 dark:text-white relative z-10">
-        <Navbar />
-        <main>
-          <Hero />
-          <Projects />
-          <Skills />
-          <MLDemo />
-          <CompetitiveProgramming />
-          <About />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </ThemeProvider>
-  );
-}
+const Chatbot = lazy(() => import("./components/Chatbot"));
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <MotionConfig reducedMotion="user">
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/projects" element={<AllProjects />} />
+            <Route path="/work/:slug" element={<Writeup />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <Suspense fallback={null}>
+            <Chatbot />
+          </Suspense>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </MotionConfig>
+);
 
 export default App;
